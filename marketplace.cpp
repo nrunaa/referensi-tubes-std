@@ -363,3 +363,108 @@ void bersihkanMarketplace(listToko &L, BinTree &root){
     }
 
 }
+
+void rekomendasiProduk(listToko L, string kode){
+    adrToko T, tokoRek, tokoAcuan;
+    adrProduk P, acuan, rek;
+    int selisih, selisihMin;
+
+    rek = nullptr;
+    tokoRek = nullptr;
+    selisihMin = 0;
+    acuan = findProdukMarketplace(L, kode, tokoAcuan);
+
+    if (acuan == nullptr) {
+        cout << "Produk " << kode << " tidak ditemukan." << endl;
+    } else {
+        T = L.first;
+
+        while (T != nullptr) {
+            P = (T->lProduk).first;
+
+            while (P != nullptr) {
+                if (P != acuan && P->info.kategori == acuan->info.kategori) {
+                    selisih = P->info.harga - acuan->info.harga;
+
+                    if (selisih < 0) {
+                        selisih = -selisih;
+                    }
+
+                    if (rek == nullptr || selisih < selisihMin) {
+                        rek = P;
+                        tokoRek = T;
+                        selisihMin = selisih;
+                    }
+                }
+
+                P = P->next;
+            }
+
+            T = T->next;
+        }
+
+        if (rek == nullptr) {
+            cout << "Tidak ada produk lain di kategori " << acuan->info.kategori << "." << endl;
+        } else {
+            cout << "Rekomendasi untuk " << acuan->info.nama;
+            cout << " (Rp" << acuan->info.harga << ", " << acuan->info.kategori << "):" << endl;
+            printProduk(rek);
+            cout << "        dijual oleh: " << tokoRek->info.nama;
+            cout << ", selisih harga Rp" << selisihMin << endl;
+        }
+    }
+}
+
+void statistikKategori(listToko L){
+    string namaKat[MAX_KATEGORI];
+    int jumlahKat[MAX_KATEGORI];
+    long long totalKat[MAX_KATEGORI];
+    int nKat, i, idx;
+    adrToko T;
+    adrProduk P;
+
+    nKat = 0;
+    T = L.first;
+
+    while (T != nullptr) {
+        P = (T->lProduk).first;
+
+        while (P != nullptr) {
+            idx = -1;
+
+            for (i = 0; i < nKat; i++) {
+                if (namaKat[i] == P->info.kategori) {
+                    idx = i;
+                }
+            }
+
+            if (idx == -1 && nKat < MAX_KATEGORI) {
+                namaKat[nKat] = P->info.kategori;
+                jumlahKat[nKat] = 0;
+                totalKat[nKat] = 0;
+                idx = nKat;
+                nKat++;
+            }
+
+            if (idx != -1) {
+                jumlahKat[idx]++;
+                totalKat[idx] += P->info.harga;
+            }
+
+            P = P->next;
+        }
+
+        T = T->next;
+    }
+
+    if (nKat == 0) {
+        cout << "Belum ada produk." << endl;
+    } else {
+        cout << "Statistik harga per kategori:" << endl;
+
+        for (i = 0; i < nKat; i++) {
+            cout << "   " << namaKat[i] << ": " << jumlahKat[i];
+            cout << " produk, rata-rata Rp" << totalKat[i] / jumlahKat[i] << endl;
+        }
+    }
+}
