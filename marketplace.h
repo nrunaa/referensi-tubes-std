@@ -4,6 +4,8 @@
 #include "MLL.h"
 #include "bst.h"
 
+#define MAX_KATEGORI 50
+
 Infotype buatIndeks(adrProduk P, adrToko T);
 
 void tambahToko(listToko &L, infotypeToko X);
@@ -41,5 +43,9 @@ void tampilTokoNilaiStokTertinggi(listToko L);
 void hapusProdukStokNol(listToko &L, BinTree &root, string idToko);
 
 void bersihkanMarketplace(listToko &L, BinTree &root);
+
+void rekomendasiProduk(listToko L, string kode);
+
+void statistikKategori(listToko L);
 
 #endif // MARKETPLACE_H_INCLUDED
