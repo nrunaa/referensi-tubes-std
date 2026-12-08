@@ -61,7 +61,7 @@ void kosongkanKeranjang(listKeranjang &K){
 
     while (!isEmptyKeranjang(K)) {
         deleteFirstItem(K, P);
-        delete P;
+        P = nullptr;
     }
 }
 
@@ -147,7 +147,7 @@ void hapusDariKeranjang(listKeranjang &K, string kode){
         }
 
         cout << "Produk " << kode << " dihapus dari keranjang." << endl;
-        delete P;
+        P = nullptr;
     }
 }
 
