@@ -58,7 +58,7 @@ void hapusProduk(listToko &L, BinTree &root, string kode){
         root = deleteBST(root, buatIndeks(P, T));
         lepasProduk(T->lProduk, P);
         cout << "Produk " << P->info.nama << " dihapus." << endl;
-        delete P;
+        P = nullptr;
     }
 }
 
@@ -77,13 +77,13 @@ void hapusToko(listToko &L, BinTree &root, string idToko){
             P = (T->lProduk).first;
             root = deleteBST(root, buatIndeks(P, T));
             deleteFirstProduk(T->lProduk, P);
-            delete P;
+            P = nullptr;
             n++;
         }
 
         lepasToko(L, T);
         cout << "Toko " << T->info.nama << " dan " << n << " produknya dihapus." << endl;
-        delete T;
+        T = nullptr;
     }
 }
 
@@ -107,7 +107,7 @@ void hapusRelasi(listToko &L, BinTree &root, string idToko, string kode){
             cout << "Relasi toko " << T->info.nama << " - produk " << P->info.nama;
             cout << " diputus. Karena satu produk hanya milik satu toko (MLL-00)," << endl;
             cout << "produknya ikut dihapus dari toko dan dari BST." << endl;
-            delete P;
+            P = nullptr;
         }
     }
 }
@@ -334,7 +334,7 @@ void hapusProdukStokNol(listToko &L, BinTree &root, string idToko){
                 cout << "   menghapus " << P->info.kode << " - " << P->info.nama << endl;
                 root = deleteBST(root, buatIndeks(P, T));
                 lepasProduk(T->lProduk, P);
-                delete P;
+                P = nullptr;
                 n++;
             }
 
@@ -356,10 +356,10 @@ void bersihkanMarketplace(listToko &L, BinTree &root){
             P = (T->lProduk).first;
             root = deleteBST(root, buatIndeks(P, T));
             deleteFirstProduk(T->lProduk, P);
-            delete P;
+            P = nullptr;
         }
 
-        delete T;
+        T = nullptr;
     }
 
 }
