@@ -100,8 +100,7 @@ int main(){
         cin >> pilihan;
         cout << endl;
 
-        switch (pilihan) {
-        case 1:
+        if (pilihan == 1) {
             cout << "Masukkan ID toko: ";
             cin >> dataToko.idToko;
             cout << "Masukkan nama toko: ";
@@ -112,8 +111,7 @@ int main(){
             cin >> dataToko.rating;
 
             tambahToko(L, dataToko);
-            break;
-        case 2:
+        } else if (pilihan == 2) {
             cout << "Masukkan ID toko: ";
             cin >> id;
             cout << "Masukkan kode produk: ";
@@ -128,71 +126,59 @@ int main(){
             cin >> dataProduk.stok;
 
             tambahProduk(L, root, id, dataProduk);
-            break;
-        case 3:
+        } else if (pilihan == 3) {
             printAll(L);
             cout << "Jumlah toko: " << nbToko(L);
             cout << ", jumlah produk (node BST): " << hitungNode(root) << endl;
-            break;
-        case 4:
+        } else if (pilihan == 4) {
             cout << "Masukkan ID toko: ";
             cin >> id;
 
             tampilSatuToko(L, id);
-            break;
-        case 5:
+        } else if (pilihan == 5) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             cariProduk(L, kode);
-            break;
-        case 6:
+        } else if (pilihan == 6) {
             tampilProdukBesertaToko(L);
-            break;
-        case 7:
+        } else if (pilihan == 7) {
             cout << "Masukkan ID toko: ";
             cin >> id;
 
             tampilJumlahProdukToko(L, id);
-            break;
-        case 8:
+        } else if (pilihan == 8) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             tampilJumlahTokoProduk(L, kode);
-            break;
-        case 9:
+        } else if (pilihan == 9) {
             cout << "Masukkan ID toko: ";
             cin >> id;
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             cekRelasi(L, id, kode);
-            break;
-        case 10:
+        } else if (pilihan == 10) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             hapusProduk(L, root, kode);
-            break;
-        case 11:
+        } else if (pilihan == 11) {
             cout << "Masukkan ID toko: ";
             cin >> id;
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             hapusRelasi(L, root, id, kode);
-            break;
-        case 12:
+        } else if (pilihan == 12) {
             cout << "Masukkan ID toko: ";
             cin >> id;
 
             hapusToko(L, root, id);
-            break;
-        case 13:
+        } else if (pilihan == 13) {
             tampilInfoBST(root);
-            break;
-        case 14:
+        } else if (pilihan == 14) {
             if (isEmptyTree(root)) {
                 cout << "BST kosong." << endl;
             } else {
@@ -203,66 +189,53 @@ int main(){
                 cout << "PostOrder:" << endl;
                 postOrder(root);
             }
-            break;
-        case 15:
+        } else if (pilihan == 15) {
             cout << "Masukkan harga: ";
             cin >> angka;
 
             cariProdukHarga(root, angka);
-            break;
-        case 16:
+        } else if (pilihan == 16) {
             cout << "Masukkan harga minimum: ";
             cin >> hMin;
             cout << "Masukkan harga maksimum: ";
             cin >> hMax;
 
             cariProdukRentangHarga(root, hMin, hMax);
-            break;
-        case 17:
+        } else if (pilihan == 17) {
             tampilTermurahTermahal(root);
-            break;
-        case 18:
+        } else if (pilihan == 18) {
             tampilTokoNilaiStokTertinggi(L);
-            break;
-        case 19:
+        } else if (pilihan == 19) {
             cout << "Masukkan ID toko: ";
             cin >> id;
 
             hapusProdukStokNol(L, root, id);
-            break;
-        case 20:
+        } else if (pilihan == 20) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
             cout << "Masukkan jumlah: ";
             cin >> angka;
 
             tambahKeKeranjang(L, K, kode, angka);
-            break;
-        case 21:
+        } else if (pilihan == 21) {
             tampilKeranjang(L, K);
-            break;
-        case 22:
+        } else if (pilihan == 22) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             hapusDariKeranjang(K, kode);
-            break;
-        case 23:
+        } else if (pilihan == 23) {
             checkout(L, K);
-            break;
-        case 24:
+        } else if (pilihan == 24) {
             cout << "Masukkan kode produk: ";
             cin >> kode;
 
             rekomendasiProduk(L, kode);
-            break;
-        case 25:
+        } else if (pilihan == 25) {
             statistikKategori(L);
-            break;
-        case 0:
+        } else if (pilihan == 0) {
             cout << "Terima kasih." << endl;
-            break;
-        default:
+        } else {
             cout << "Menu tidak tersedia." << endl;
         }
     } while (pilihan != 0);
