@@ -32,7 +32,6 @@ Address createNode(Infotype x){
 }
 
 void deallocate(Address &N){
-    delete N;
     N = nullptr;
 }
 
